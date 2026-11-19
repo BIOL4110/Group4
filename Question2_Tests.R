@@ -56,7 +56,7 @@ ggplot(sunbird, aes(x = sex, y = tail, fill = age)) +
   ylab("Tail Length") +
   scale_x_discrete(labels = c("M" = "Male", "F" = "Female")) +
   labs(fill = "Age Group") +
-  scale_fill_discrete(labels = c("adult" = "Adults", "juveniles" = "Juveniles"))
+  scale_fill_discrete(labels = c("adult" = "Adults", "juvenile" = "Juvenile"))
 
 # Wing Plot
 ggplot(sunbird, aes(x = sex, y = wing, fill = age)) +
@@ -65,7 +65,7 @@ ggplot(sunbird, aes(x = sex, y = wing, fill = age)) +
   ylab("Wing Length") +
   scale_x_discrete(labels = c("M" = "Male", "F" = "Female")) +
   labs(fill = "Age Group") +
-  scale_fill_discrete(labels = c("adult" = "Adults", "juveniles" = "Juveniles"))
+  scale_fill_discrete(labels = c("adult" = "Adults", "juvenile" = "Juvenile"))
 
 
 
