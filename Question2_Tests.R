@@ -1,8 +1,8 @@
 ### Import Subset Sunbird Data ###
 
-sunbird <- read.csv("GitHub/Group4/Data/sunbird_subset.csv")
+sunbird <- read.csv("sunbird_subset.csv")
 
-### Load Library ###
+### Load Library 
 library(dplyr)
 library(ggplot2)
 library(car)
@@ -16,14 +16,58 @@ contrasts(sunbird$sex) <- contr.sum(2)
 contrasts(sunbird$age) <- contr.sum(2)
 
 ### Run Two-Way Anova
-model <- aov(tail ~ sex * age, data = sunbird)
-Anova(model, type = 3)
- 
+TailModel <- aov(tail ~ sex * age, data = sunbird)
 
-model2 <- aov(wing ~ sex * age, data = sunbird)
-Anova(model2, type = 3)
+Anova(TailModel, type = 3) # Tail Model
+TailModel
 
-### Check Assumptions
-shapiro.test(residuals(model))
-shapiro.test(residuals(model2))
+WingModel <- aov(wing ~ sex * age, data = sunbird)
+Anova(WingModel, type = 3) # Wing Model
+WingModel
+
+### Check Normality Assumptions
+shapiro.test(residuals(TailModel))
+shapiro.test(residuals(WingModel))
+
+### Plot Normality of Residuals
+par(mfrow = c(1, 2))
+qqnorm(residuals(TailModel), main = "Tail length")
+qqline(residuals(TailModel), col = "red")
+
+qqnorm(residuals(WingModel), main = "Wing Length")
+qqline(residuals(WingModel), col = "red")
+
+### Check Equal Variance
+leveneTest(tail ~ sex * age, data = sunbird)
+leveneTest(wing ~ sex * age, data = sunbird)
+
+### Plot Equal Variances
+plot(TailModel, which = 1)
+
+plot(WingModel, which = 1)
+
+### Plot Models
+par(mfrow = c(1,1))
+
+# Tail Plot
+ggplot(sunbird, aes(x = sex, y = tail, fill = age)) +
+  geom_boxplot() +
+  xlab("Sex") +
+  ylab("Tail Length") +
+  scale_x_discrete(labels = c("M" = "Male", "F" = "Female")) +
+  labs(fill = "Age Group") +
+  scale_fill_discrete(labels = c("adult" = "Adults", "juveniles" = "Juveniles"))
+
+# Wing Plot
+ggplot(sunbird, aes(x = sex, y = wing, fill = age)) +
+  geom_boxplot() +
+  xlab("Sex") +
+  ylab("Wing Length") +
+  scale_x_discrete(labels = c("M" = "Male", "F" = "Female")) +
+  labs(fill = "Age Group") +
+  scale_fill_discrete(labels = c("adult" = "Adults", "juveniles" = "Juveniles"))
+
+
+
+
 
