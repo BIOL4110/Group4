@@ -1,0 +1,32 @@
+"Column","Description","Type","Units / coding","Observed values","Missing (n of 338)","Used in analysis"
+"Avibase.ID","Avibase identifier for the species.","Text","Identifier","One value: AVIBASE-CBE7EC40",0,"No"
+"Species1_BirdLife","Species name in the BirdLife taxonomy.","Text",NA,"Cinnyris jugularis",0,"No"
+"Species2_eBird","Species name in the eBird taxonomy.","Text",NA,"Cinnyris jugularis",0,"No"
+"eBird.species.group","eBird species group.","Text",NA,"Cinnyris jugularis",0,"No"
+"Species3_BirdTree","Species name in the BirdTree taxonomy.","Text",NA,"Nectarinia jugularis",0,"No"
+"Data.type","Type of record. 
+1 = museum specimen, 2 = live individual.","Integer","1 or 2","2 = 327, 1 = 11",0,"No."
+"Source","Where the measurement came from.","Text",NA,"Field1 = 327, NHMUK = 11",0,"No. NHMUK is the Natural History Museum (UK) collection; all Indonesian birds are Field1."
+"Specimen.number","Museum specimen number.","Text",NA,"Present only for the 11 museum records",327,"No"
+"Sex","Sex of the bird.
+M = male, F = female, U = unknown.","Text","M, F or U","M = 200, F = 134, U = 4",0,"Yes: kept M and F only"
+"Age","Age class of the bird. 
+0 = adult, 1 = juvenile.","Integer","0 or 1","0 = 310, 1 = 28",0,"Yes: age class (adults and juveniles)"
+"Locality","Collection locality.","Text",NA,"Empty",338,"No"
+"Country_WRI","Country where the bird was recorded.","Text",NA,"Indonesia = 327, Australia = 6, Malaysia = 4",1,"Yes: kept Indonesia only."
+"Country","Country (second column).","Text",NA,"Empty",338,"No"
+"Beak.Length_Culmen","Culmen (bill) length.","Numeric","mm","16.7 to 25.2 (n = 325)",13,"No"
+"Beak.Length_Nares","Bill length from the nares.","Numeric","mm","13.8 to 15.4 (n = 4)",334,"No"
+"Beak.Width","Bill width.","Numeric","mm","2.5 to 3.7 (n = 43)",295,"No"
+"Beak.Depth","Bill depth.","Numeric","mm","2.1 to 3.1 (n = 246)",92,"No"
+"Tarsus.Length","Tarsus length.","Numeric","mm","13.0 to 16.6 (n = 276)",62,"No"
+"Wing.Length","Wing length.","Numeric","mm","47 to 60 (n = 328)",10,"Yes: wing (Recorded to the nearest 0.5 mm)"
+"Kipps.Distance","Kipp's distance, a wing shape measure.","Numeric","mm","6.7 to 10.2 (n = 4)",334,"No"
+"Secondary1","Length of the first secondary feather.","Numeric","mm","38.6 to 41.8 (n = 4)",334,"No"
+"Hand-wing.Index","Hand-wing index, a wing shape index calculated from the wing measures.","Numeric","Index","14.3 to 19.6 (n = 4)",334,"No"
+"Tail.Length","Tail length.","Numeric","mm","26 to 40 (n = 244)",94,"Yes: recorded to the nearest 0.5 mm"
+"Measurer","Initials of the person who measured the bird.","Text",NA,"NM = 276, DK = 27, BP = 10, AK = 10, BM = 6, DOC = 4, HM = 4, GT = 1",0,"No"
+"Protocol","Measurement protocol code. 
+0 = biometric measurements not taken using AVONET protocol.
+1 = biometric measurements taken using AVONET protocol.","Integer","0 or 1","0 = 334, 1 = 4",0,"No. CONFIRM the meaning in the AVONET documentation."
+"Publication","Publication the record comes from.","Text",NA,"Empty",338,"No"
