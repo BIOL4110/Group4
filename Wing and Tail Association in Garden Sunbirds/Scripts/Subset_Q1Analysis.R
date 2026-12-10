@@ -6,10 +6,18 @@ library(smatr)
 library(tidyverse)
 library(car)
 
-###SUBSETTING - from AVONET
-AllAVONET <- read.csv("AVONET_database.csv")
+#set working directory
+setwd("C:/Group4/Wing and Tail Association in Garden Sunbirds/Data")
+
+### SUBSETTING - from AVONET
+
+# Convert Excel file to CSV
+AVONET_database <- read_excel("AVONET_database.xlsx", na = c("", "NA"))
+write.csv(AVONET_database, "AVONET_database.csv", row.names = FALSE)
+AVONET_database.csv <- read.csv("AVONET_database.csv")
+
 #AVONET -> AVONET only sunbird #338 total using the ID for sunbirds
-sunbird_raw <- AllAVONET %>%
+sunbird_raw <- AVONET_database.csv %>%
   filter(Avibase.ID == "AVIBASE-CBE7EC40")
 write.csv(sunbird_raw, "sunbird_raw.csv", row.names = FALSE)
 
