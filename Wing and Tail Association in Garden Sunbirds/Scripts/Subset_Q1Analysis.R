@@ -33,6 +33,7 @@ nrow(sunbird)
 #counting how many NA values in wing and tail lengths - important as have to filter out
 colSums(is.na(sunbird[, c("wing", "tail")]))
 
+write.csv(sunbird,"sunbird.csv", row.names = FALSE)
 ###Q1 Subsetting
 #taking the logs of wing and tail - builds q1_adults
 
