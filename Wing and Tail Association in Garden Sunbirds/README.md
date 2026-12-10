@@ -1,31 +1,58 @@
-# Group4
+#Group 4 -Project Overview
 
-Role 
+LINK TO FINAL REPORT []
 
-Main responsibilities 
+We looked at the individual measurements of Garden Sunbirds from Indonesia to ask two questions:
 
-Data manager (1-2 people) - jessie 
+Q1: Scaling - Does tail length scale in proportion to wing length, and is the scaling the same in males and females?
++ We used a standarized major axis (SMA) regression on log-transformed data for adult birds, and an ANCOVA as a 2nd test of sex differences.
++ H0: isometry (slope = 1), H1: positive allometry (slope > 1). H2: negative allometry (slope < 1)
 
-Downloads and documents the raw data, writes the data-cleaning script, maintains a data dictionary 
+Q2: Sex and Age - Do sex and age class affect wing and tail length, and does the sex difference depend on the age class? 
++ We used a two-way ANOVA (sex x age) for each trait
 
-Analysis lead (1-2 people) – jas, kaitlyn 
+DATA
+Our data came from the AVONET database, containing morphological, ecological, and geographical traits for all birds.
 
-Leads the statistical models, checks assumptions, keeps analysis scripts tidy 
+Tobias, J. A., et al. (2022). AVONET: morphological, ecological, and geographical data for all birds. Ecology Letters, 25, 581-597.https://doi.org/10.1111/ele.13898 
 
-Visualization lead (1-2 people) - jasmine 
+We used individual-level records for Cinnyris jugularis (338 individuals with 26 measured variables). We kept only birds from Indonesia with a recorded sex (323 birds). Q1 uses the 213 adults with both wing and tail length. Q2 uses birds of both age classes, 313 with wing length, and 231 with tail length.
 
-Makes figures consistent and publication quality, prepares slides 
+Our data dictionary, data_dictionary.csv, describes all the columns in the raw files, the cleaned file, and each analysis dataset.
 
-Literature and writing lead (1-2 people) – Cameron, kaitlyn 
+The garden sunbird file containing all variables is sunbird_raw.csv, and located in the data folder. This subset comes from the original dataset, and has filtered individuals to only include rows where the Species1_BirdLife = Cinnyris jugularis.The original AVONET database with all individuals contains over 90,000 rows, so I would recommend opening our subset with only Garden Sunbird measurements. 
 
-Leads the literature review, reference list and editing of the report 
+REPOSITORY STRUCTURE
 
- 
+Wing and Tail Association in Garden Sunbirds
+|
+|-- README.md
+|-- team_agreement.md
+|
+|-- Data/
+|   |-- sunbird_raw.csv
+|   |-- sunbird_subset.csv
+|
+|--Docs/
+|  |-- data_dictionary.csv
+|  |-- BIOL4110 - Group 4 Final Report++++++++++++++++
+|
+|--Output/
+|  |-- DiagPostAssumptionsQ1.png
+|  |-- Q1 - Fig 1.png
+|  |-- Q1 - Fig2.png
+|
+|--Scripts/
+|  |-- Subset_Q1Analysis.R
 
-Communication: We will communicate via iMessage.  
 
-Meetings: We will use class time for main meetings, if necessary, we can communicate to meet either before class on Thursday or at a time we agree upon.  
+PACKAGES
+readxl()
+dplyr()
+smatr()
+car()
+ggplot2()
+patchwork
 
-Dividing work: Group work will be split up as above, however, we will all contribute to each other’s parts as needed. 
-
-If someone is not contributing, we will first reach out through text, then we will resort to email to see if there’s any issue and if we need to rearrange the roles. If it persists, we will contact the prof/TAs to assist in resolving the issue. 
+RUNNING THE ANALYSIS
+1. Download the required packages and the sunbird_raw 
