@@ -6,10 +6,15 @@ library(smatr)
 library(tidyverse)
 library(car)
 
-###SUBSETTING - All
+###SUBSETTING - from AVONET
+AllAVONET <- read.csv("AVONET_database.csv")
+#AVONET -> AVONET only sunbird #338 total using the ID for sunbirds
+sunbird_raw <- AllAVONET %>%
+  filter(Avibase.ID == "AVIBASE-CBE7EC40")
+write.csv(sunbird_raw, "sunbird_raw.csv", row.names = FALSE)
+
 #reading excel doc, recognize NA and "" as missing values
-sunbird_raw <- read_excel("raw_data_sunbirds.xlsx",
-                          na = c("", "NA"))
+sunbird_raw <- read.csv("sunbird_raw.csv", na = c("", "NA"))
 #Raw Data - 338 birds total
 nrow(sunbird_raw) 
 
@@ -17,17 +22,16 @@ nrow(sunbird_raw)
 sunbird <- sunbird_raw %>% 
   mutate(excel_row = row_number() + 1) %>% 
   filter(Country_WRI == "Indonesia", Sex %in% c("M", "F")) %>% 
-           transmute(excel_row,
-                     sex = factor(Sex),
-                     age = factor(Age, levels = c(0,1), labels = c("adult", "juvenile")),
-                     wing = as.numeric(Wing.Length),
-                     tail = as.numeric(Tail.Length))
+  transmute(excel_row,
+            sex = factor(Sex),
+            age = factor(Age, levels = c(0,1), labels = c("adult", "juvenile")),
+            wing = as.numeric(Wing.Length),
+            tail = as.numeric(Tail.Length))
 
 #checking sunbird subset data - 323 birds
 nrow(sunbird)
 #counting how many NA values in wing and tail lengths - important as have to filter out
 colSums(is.na(sunbird[, c("wing", "tail")]))
-
 
 ###Q1 Subsetting
 #taking the logs of wing and tail - builds q1_adults
@@ -43,7 +47,6 @@ nrow(q1_adults) #213 birds
 ###Q2 Subsetting
 #remove NA values from wing - use for RQ2 Wing ANOVA
 q2_wing <- filter(sunbird, !is.na(wing))
-ncol(q2_wing)
 #remove NA values from tail - use for RQ2 Tail ANOVA
 q2_tail <- filter(sunbird, !is.na(tail))
 
@@ -83,7 +86,6 @@ par(mfrow = c(2,2)); plot(m2)
 shapiro.test(resid(m2))
 leveneTest(log_tail ~ sex, data = q1_adults)
 
-
 ###Q1 Figures
 library(ggplot2)
 library(patchwork)
@@ -93,15 +95,16 @@ table(q1_adults$sex, useNA = "ifany")   #F(85) + M(128)
 range(exp(q1_adults$log_wing))          # wing range (49-59)
 range(exp(q1_adults$log_tail))          # tail range (29-40)
 
+wing_breaks <- seq(48, 60, by = 2)      # tick labels in mm (ticks outside the data are dropped)
+tail_breaks <- seq(30, 40, by = 2)
+
 #Figure 1: all adults
 cen_x <- mean(q1_adults$log_wing)
 cen_y <- mean(q1_adults$log_tail)
 
 lines_df <- data.frame(
-  type      = c(lab_fit, lab_iso),
   intercept = c(-2.866067, cen_y - cen_x),
   slope     = c(1.616225, 1))
-lines_df$type <- factor(lines_df$type, levels = c(lab_fit, lab_iso))
 anyNA(lines_df)   # testing if any NA 
 
 equation <- paste0(
