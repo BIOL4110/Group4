@@ -20,31 +20,34 @@ We used individual-level records for Cinnyris jugularis (338 individuals with 26
 
 Our data dictionary, data_dictionary.csv, describes all the columns in the raw files, the cleaned file, and each analysis dataset.
 
-The garden sunbird file containing all variables is sunbird_raw.csv, and located in the data folder. This subset comes from the original dataset, and has filtered individuals to only include rows where the Species1_BirdLife = Cinnyris jugularis.The original AVONET database with all individuals contains over 90,000 rows, so I would recommend opening our subset with only Garden Sunbird measurements. 
+The AVONET database file is named AVONET_database.csv, containing over 90,000 individual birds of thousands of species worldwide. After filtering the dataset to only contain Garden Sunbirds (Cinnyris jugularis; noted by their AVONET species ID = AVIBASE-CBE7EC40), the new raw garden sunbird subset files is named sunbird_raw.csv. Finally, sunbird.csv is the final dataset used for our analyses, containing sexed birds of both age classes (adults and juveniles) and recorded in Indonesia.
 
-REPOSITORY STRUCTURE
 
-Wing and Tail Association in Garden Sunbirds
-|
-|-- README.md
-|-- team_agreement.md
-|
-|-- Data/
-|   |-- sunbird_raw.csv
-|   |-- sunbird_subset.csv
-|
-|--Docs/
-|  |-- data_dictionary.csv
-|  |-- BIOL4110 - Group 4 Final Report++++++++++++++++
-|
-|--Output/
-|  |-- DiagPostAssumptionsQ1.png
-|  |-- Q1 - Fig 1.png
-|  |-- Q1 - Fig2.png
-|
-|--Scripts/
-|  |-- Subset_Q1Analysis.R
+## Project Directory Structure
 
+```text
+.
+├── README.md
+├── team_agreement.md
+├── Data/
+│   ├── AVONET_database.xlsx
+│   ├── AVONET_database.csv
+│   ├── sunbird.csv
+│   └── sunbird_raw.csv
+├── Docs/
+│   └── data_dictionary.csv
+├── Output/
+│   ├── DiagPostAssumptionsQ1.png
+│   ├── Q1 - Fig 1.png
+│   ├── Q1 - Fig2.png
+│   ├── Q2_QQ.png
+│   ├── Q2_Tail_Sex.png
+│   └── Q2_Wing_Sex.png
+├── Scripts/
+│   ├── Question2_Test.R
+│   └── Subset_Q1Analysis.R
+└── Report/
+```
 
 PACKAGES
 readxl()
@@ -55,4 +58,11 @@ ggplot2()
 patchwork
 
 RUNNING THE ANALYSIS
-1. Download the required packages and the sunbird_raw 
+
+1. Download the required packages and the AVONET_database.xlsx file. 
+
+2. Run the scripts and setwd() to where downloaded AVONET_database.xlsx file is held.
+
+3. Run the Subset_Q1Analysis.R file, it will create the sunbird.csv dataset needed for all analysis. This script will run the analyses needed for Q1 (SMA and ANCOVA). This script will also create two figures, one for Tail vs Wing length association in adult garden sunbirds and one for the comparison of wing and tail length association between males and females. An additional plot will be created with the diagnostic plots.
+
+4. Run the Question2_Tests.R, 3 figures will be created.A Q-Q plot for both Wing and tail and two boxplots, one for tail vs sex and one for wing vs sex.
