@@ -69,6 +69,7 @@ ggsave(
   dpi = 300
 )
 
+
 # Wing Plot
 ggplot(sunbird, aes(x = sex, y = wing, fill = age)) +
   geom_boxplot() +
