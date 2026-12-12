@@ -57,7 +57,17 @@ ggplot(sunbird, aes(x = sex, y = tail, fill = age)) +
   ylab("Tail Length") +
   scale_x_discrete(labels = c("M" = "Male", "F" = "Female")) +
   labs(fill = "Age Group") +
-  scale_fill_discrete(labels = c("adult" = "Adults", "juvenile" = "Juvenile"))
+  scale_fill_discrete(labels = c("adult" = "Adults", "juvenile" = "Juvenile")) +
+  theme_bw() +
+  theme(panel.grid = element_blank())
+
+ggsave(
+  filename = "Tail_length_boxplot.png",
+  width = 7,
+  height = 5,
+  units = "in",
+  dpi = 300
+)
 
 # Wing Plot
 ggplot(sunbird, aes(x = sex, y = wing, fill = age)) +
@@ -66,7 +76,17 @@ ggplot(sunbird, aes(x = sex, y = wing, fill = age)) +
   ylab("Wing Length") +
   scale_x_discrete(labels = c("M" = "Male", "F" = "Female")) +
   labs(fill = "Age Group") +
-  scale_fill_discrete(labels = c("adult" = "Adults", "juvenile" = "Juvenile"))
+  scale_fill_discrete(labels = c("adult" = "Adults", "juvenile" = "Juvenile")) +
+  theme_bw() +
+  theme(panel.grid = element_blank())
+
+ggsave(
+  filename = "Wing_length_boxplot.png",
+  width = 7,
+  height = 5,
+  units = "in",
+  dpi = 300
+)
 
 # Tail length 95% CI
 tail_means <- emmeans(TailModel, ~ sex * age)
