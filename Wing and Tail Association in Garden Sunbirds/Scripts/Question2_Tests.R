@@ -1,5 +1,6 @@
 ### Import Subset Sunbird Data ###
 
+setwd("C:/Group4/Wing and Tail Association in Garden Sunbirds/Data")
 sunbird <- read.csv("sunbird.csv")
 
 ### Load Library 
